@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dua’s Trap 💕</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  background: linear-gradient(135deg, #ffe6eb, #ffd6f0);
+  overflow: hidden;
+}
+
+.step {
+  display: none;
+  margin-top: 80px;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  color: #ff4d88;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+}
+
+.yes { background: #ff4d88; color: white; }
+.no { background: #999; color: white; }
+
+.bar {
+  width: 60%;
+  height: 20px;
+  background: #ddd;
+  margin: 20px auto;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  transition: 1.5s;
+}
+
+.red { background: red; }
+.pink { background: #ff4d88; }
+
+.heart {
+  position: absolute;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div class="step active" id="step1">
+  <h1>Are you: Amir / Bahaa 😏</h1>
+  <button onclick="wrong()">Bahaa</button>
+  <button onclick="next(2)">Amir</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step2">
+  <h1>When were you born?</h1>
+  <button onclick="wrongBar()">2003</button>
+  <button onclick="correctBar()">2024</button>
+  <div class="bar"><div id="bar2" class="fill"></div></div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step3">
+  <h1>Are you taken?</h1>
+  <button id="yesMove1" class="yes">Yes</button>
+  <button id="noSwitch" class="no">No</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="step4">
+  <h1>Do you love me?</h1>
+  <button id="yesMove2" class="yes">Yes</button>
+  <button id="noGrow" class="no">No</button>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" id="step5">
+  <h1>😢 Oh</h1>
+  <button onclick="next(6)">...</button>
+</div>
+
+<!-- STEP 6 -->
+<div class="step" id="step6">
+  <h1>You don’t love me?</h1>
+  <button id="yesGrow" class="yes">Yes</button>
+  <button id="noEscape" class="no">No</button>
+</div>
+
+<!-- STEP 7 -->
+<div class="step" id="step7">
+  <h1>You want to break up?</h1>
+  <button id="yesGrow2" class="yes">Yes</button>
+  <button id="noEscape2" class="no">No</button>
+</div>
+
+<!-- STEP 8 -->
+<div class="step" id="step8">
+  <h1>Whatever, I will marry you bessif elik 💍</h1>
+  <button onclick="next(9)">Yes</button>
+  <button onclick="next(9)">Yes</button>
+</div>
+
+<!-- STEP 9 -->
+<div class="step" id="step9">
+  <h1>You are now my wifey 😌</h1>
+  <button onclick="next(10)">Yes</button>
+</div>
+
+<!-- STEP 10 -->
+<div class="step" id="step10">
+  <h1>I love you 💕</h1>
+</div>
+
+<script>
+function next(n){
+  document.querySelector(".active").classList.remove("active");
+  document.getElementById("step"+n).classList.add("active");
+}
+
+function wrong(){
+  alert("🧙‍♀️ Wrong answer!");
+}
+
+function wrongBar(){
+  let b=document.getElementById("bar2");
+  b.style.width="100%";
+  b.classList.add("red");
+  setTimeout(()=>alert("❌ It's wrong!"),1000);
+}
+
+function correctBar(){
+  let b=document.getElementById("bar2");
+  b.style.width="100%";
+  b.classList.add("pink");
+  setTimeout(()=>next(3),1500);
+}
+
+/* moving buttons */
+function move(btn){
+  btn.onmouseover=()=>{
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*window.innerWidth+"px";
+    btn.style.top=Math.random()*window.innerHeight+"px";
+  }
+}
+
+move(document.getElementById("yesMove1"));
+move(document.getElementById("yesMove2"));
+move(document.getElementById("noEscape"));
+move(document.getElementById("noEscape2"));
+
+/* no -> yes switch */
+setTimeout(()=>{
+  let n=document.getElementById("noSwitch");
+  n.innerText="Yes";
+  n.onclick=()=>{alert("Hehehe gotcha 😏"); next(4);}
+},3000);
+
+/* grow button */
+document.getElementById("noGrow").onclick=function(){
+  this.style.transform="scale(10)";
+  setTimeout(()=>next(5),1000);
+};
+
+document.getElementById("yesGrow").onclick=function(){
+  this.style.transform="scale(5)";
+  setTimeout(()=>next(7),1000);
+};
+
+document.getElementById("yesGrow2").onclick=function(){
+  this.style.transform="scale(5)";
+  setTimeout(()=>next(8),1000);
+};
+
+/* hearts */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
